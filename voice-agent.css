@@ -1,0 +1,215 @@
+
+/* =========================================
+   STAYEASE VOICE ASSISTANT
+========================================= */
+
+.voice-agent {
+    font-family: Arial, sans-serif;
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+}
+
+/* Floating microphone */
+
+.voice-launcher {
+    width: 65px;
+    height: 65px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c5a46d, #947344);
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.voice-launcher:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* Assistant panel */
+
+.voice-panel {
+    width: 340px;
+    max-width: calc(100vw - 35px);
+    position: absolute;
+    right: 0;
+    bottom: 80px;
+    background: #171c19;
+    color: #f5f1e8;
+    border: 1px solid rgba(197,164,109,0.35);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px) scale(0.96);
+    transition: 0.3s ease;
+}
+
+.voice-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Header */
+
+.voice-header {
+    background: #202822;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.voice-header strong {
+    display: block;
+    font-size: 15px;
+}
+
+.voice-header small {
+    display: block;
+    color: #b9b8ae;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.voice-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #8fc49a;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.voice-header button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Content */
+
+.voice-content {
+    text-align: center;
+    padding: 25px 20px 15px;
+}
+
+.assistant-avatar {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #c5a46d, #80633d);
+    color: white;
+    font-size: 24px;
+    font-family: Georgia, serif;
+}
+
+.voice-content h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.voice-content p {
+    color: #c5c7bd;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.voice-transcript {
+    background: #242d27;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 15px;
+    min-height: 42px;
+    color: #e7d3ad;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.voice-hint {
+    font-size: 11px !important;
+    margin-top: 13px;
+}
+
+/* Microphone controls */
+
+.voice-controls {
+    padding: 15px 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.voice-mic-button {
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: #c5a46d;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.voice-mic-button:hover {
+    transform: scale(1.08);
+}
+
+.voice-mic-button.listening {
+    background: #b64d42;
+    animation: voicePulse 1.2s infinite;
+}
+
+#voiceMicStatus {
+    color: #c5c7bd;
+    font-size: 12px;
+}
+
+@keyframes voicePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(182,77,66,0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(182,77,66,0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(182,77,66,0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .voice-agent {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .voice-launcher {
+        width: 58px;
+        height: 58px;
+    }
+
+    .voice-panel {
+        width: min(340px, calc(100vw - 30px));
+    }
+}
